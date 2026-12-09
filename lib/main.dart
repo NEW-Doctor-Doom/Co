@@ -127,8 +127,8 @@ class _HomeState extends State<Home> {
 
   Future<void> _openFile() async {
     final r = await FilePicker.pickFiles(type: FileType.any);
-    if (r?.files.single.path == null) return;
-    ctrl.text = await File(r!.files.single.path!).readAsString();
+    if (r == null || r.isEmpty || r.first.path == null) return;
+ctrl.text = await File(r.first.path!).readAsString();
   }
 
   void _settings() {
